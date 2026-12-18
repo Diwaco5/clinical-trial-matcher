@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "eligible_standard_t2d",
+    "trial_criteria": "Inclusion: Age >= 18, Type 2 Diabetes, HbA1c 7.5%-10.5%. Exclusion: eGFR < 30, pregnancy.",
+    "patient_note": "54yo male with Type 2 Diabetes. Labs: HbA1c 8.2%, eGFR 78 mL/min.",
+    "expected_eligible": true
+  },
+  {
+    "case_id": "excluded_renal_impairment",
+    "trial_criteria": "Inclusion: Age >= 18, Type 2 Diabetes, HbA1c 7.5%-10.5%. Exclusion: Severe renal impairment (eGFR < 30).",
+    "patient_note": "62yo female with Type 2 Diabetes, HbA1c 8.9%, Stage 4 CKD with eGFR 24 mL/min.",
+    "expected_eligible": false
+  },
+  {
+    "case_id": "insufficient_lab_data",
+    "trial_criteria": "Inclusion: Age >= 18, Type 2 Diabetes, HbA1c 7.5%-10.5%. Exclusion: eGFR < 30.",
+    "patient_note": "45yo male with Type 2 Diabetes on metformin. No recent HbA1c or kidney labs.",
+    "expected_eligible": false
+  },
+  {
+    "case_id": "excluded_pregnancy",
+    "trial_criteria": "Inclusion: Age >= 18, Type 2 Diabetes, HbA1c 7.5%-10.5%. Exclusion: Currently pregnant or lactating.",
+    "patient_note": "29yo female with Type 2 Diabetes, HbA1c 8.0%, eGFR 95 mL/min. Positive pregnancy test today.",
+    "expected_eligible": false
+  },
+  {
+    "case_id": "boundary_hba1c_too_low",
+    "trial_criteria": "Inclusion: Age >= 18, Type 2 Diabetes, HbA1c 7.5%-10.5%. Exclusion: eGFR < 30.",
+    "patient_note": "60yo male with Type 2 Diabetes. Well-controlled on diet with HbA1c 6.8%, eGFR 85 mL/min.",
+    "expected_eligible": false
+  }
+]
