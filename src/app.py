@@ -1,8 +1,9 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from src.matcher import evaluate_patient_for_trial, evaluate_batch_async
+from src.audit_logger import log_inference_to_gcs
 
-app = FastAPI(title="Clinical Trial Matcher API", version="1.1.0")
+app = FastAPI(title="Clinical Trial Matcher API", version="1.2.0")
 
 class MatchRequest(BaseModel):
     patient_note: str
@@ -23,11 +24,13 @@ def match_patient(request: MatchRequest):
             patient_note=request.patient_note,
             trial_criteria=request.trial_criteria
         )
-        return {
+        response_data = {
             "scrubbed_note": output["scrubbed_note"],
             "match_result": output["result"].model_dump(),
             "telemetry": output["telemetry"]
         }
+        audit_uri = log_inference_to_gcs({"endpoint": "/match", **response_data})
+        return {**response_data, "audit_log_uri": audit_uri}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -38,16 +41,19 @@ async def match_patient_batch(request: BatchMatchRequest):
             patient_notes=request.patient_notes,
             trial_criteria=request.trial_criteria
         )
-        return {
-            "total_processed": len(results),
-            "results": [
-                {
-                    "scrubbed_note": r["scrubbed_note"],
-                    "match_result": r["result"].model_dump(),
-                    "telemetry": r["telemetry"]
-                }
-                for r in results
-            ]
+        formatted_results = [
+            {
+                "scrubbed_note": r["scrubbed_note"],
+                "match_result": r["result"].model_dump(),
+                "telemetry": r["telemetry"]
+            }
+            for r in results
+        ]
+        response_data = {
+            "total_processed": len(formatted_results),
+            "results": formatted_results
         }
+        audit_uri = log_inference_to_gcs({"endpoint": "/match/batch", **response_data})
+        return {**response_data, "audit_log_uri": audit_uri}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
