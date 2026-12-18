@@ -3,7 +3,7 @@ import requests
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
-CLOUD_RUN_URL = "https://run.app"
+CLOUD_RUN_URL = "https://clinical-trial-matcher-1061944019006.us-central1.run.app"
 
 default_args = {
     "owner": "clinical-ai-engineering",
@@ -25,7 +25,6 @@ def fetch_daily_clinical_inputs(**context):
     study = requests.get(ct_url, params=params, timeout=15).json()["studies"][0]["protocolSection"]
     criteria = study["eligibilityModule"]["eligibilityCriteria"]
 
-    # Simulated daily EHR intake batch
     patient_notes = [
         "54yo female with Type 2 Diabetes. Recent labs: HbA1c 8.2%, eGFR 78 mL/min.",
         "68yo male with Type 2 Diabetes, HbA1c 9.2%, Stage 4 CKD with eGFR 22."
@@ -47,7 +46,7 @@ with DAG(
     dag_id="clinical_trial_matching_pipeline",
     default_args=default_args,
     description="Nightly clinical trial matching orchestration calling Cloud Run AI microservice",
-    schedule="0 2 * * *",  # Runs daily at 2:00 AM UTC
+    schedule="0 2 * * *",
     start_date=datetime(2026, 1, 1),
     catchup=False,
     tags=["healthcare-ai", "clinical-trials", "nlp", "llm"],

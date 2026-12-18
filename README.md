@@ -114,10 +114,10 @@ docker run -p 8080:8080 -e GEMINI_API_KEY=\$GEMINI_API_KEY clinical-trial-matche
 
 To deploy continuously on **Google Cloud Run**, connect this repository in the Cloud Run console, select **Dockerfile** as the build source, and configure `GEMINI_API_KEY` under **Variables & Secrets**.
 
-
 ---
 
 ## Live Deployment (Google Cloud Run)
 * **Base API URL:** `https://clinical-trial-matcher-1061944019006.us-central1.run.app`
 * **Interactive API Docs (Swagger UI):** https://clinical-trial-matcher-1061944019006.us-central1.run.app/docs
 * **Health Check:** [https://run.app](https://run.app)
+* **Batch Screening Endpoint:** `https://run.app`
