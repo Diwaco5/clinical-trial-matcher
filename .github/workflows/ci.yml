@@ -30,9 +30,9 @@ jobs:
           pytest -v -k "scrubber"
 
       - name: Run full LLM evaluation suite (when API key secret is configured)
-        if: ${{ secrets.GEMINI_API_KEY != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        if: env.GEMINI_API_KEY != ''
         run: |
           pytest -v
 
